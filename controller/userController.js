@@ -8,7 +8,7 @@ export const getAllUser = async (req, res) => {
     const user = await User.find()
     if (!user) return res.status(404).json({ message: "No user find", user })
     if(user.length<1) return res.json({message:"User not found", user})
-        res.json({ message: "Contct fetched", user });
+        res.json({ message: "All Users fetched", user });
 }
 //User Register method
 export const registerUser = async(req,res)=>{

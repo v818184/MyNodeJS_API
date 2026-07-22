@@ -4,7 +4,7 @@ import { Contact } from '../Model/contactModel.js';
 export const getAllContact = async (req, res) => {
     const contacts = await Contact.find()
     if (!contacts) return res.status(404).json({ message: "No contact find", contacts })
-    res.json({ message: "Contct fetched", contacts });
+    res.json({ message: "Contact fetched", contacts });
 }
 
 //Get contact by id
@@ -12,7 +12,7 @@ export const getContactById = async(req, res) => {
     const id = req.params.id;
     const contacts = await Contact.findById(id)
     if (!contacts) return res.status(404).json({ message: "No contact find", contacts })
-    res.json({ message: "Contct fetched", contacts });
+    res.json({ message: "Contact fetched", contacts });
 }
 
 //Add contact 
