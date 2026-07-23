@@ -34,6 +34,6 @@ export const loginUser = async (req,res)=>{
     const validPass = await bcrypt.compare(password,user.password);
     if(!validPass) return res.json({message:"Invalid credential"});
     // Sign the token with payload, secret key, and expiration time
-    const token = jwt.sign({userId: user._id}, process.env.JWT_Secret, { expiresIn: '5m' });    
+    const token = jwt.sign({userId: user._id}, process.env.JWT_Secret, { expiresIn: '1h' });    
     res.json({message:`Welcome back ${user.username}`, token});
 }
